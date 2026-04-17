@@ -1,0 +1,128 @@
+syntax = "v1"
+
+info (
+	author: "sijiashuai"
+	email:  "3519353550@qq.com"
+)
+
+type AddOrders {
+	UserId    int64 `json:"userId"`
+	ProductId int64 `json:"productId"`
+	Quantity  int64 `json:"quantity"`
+}
+
+type AddOrdersRequest {
+	AddOrders []AddOrders `json:"addOrders"`
+	Address   string      `json:"address"`
+}
+
+type SendSmsRequest {
+	Mobile string `json:"mobile"`
+}
+
+type Response {
+	Code int64       `json:"code"`
+	Msg  string      `json:"msg"`
+	Data interface{} `json:"data"`
+}
+
+type RegisterRequest {
+	Mobile   string `json:"mobile"`
+	Code     string `json:"code"`
+	Password string `json:"password"`
+}
+
+type ProductListRequest {
+	Name    string `json:"name"`
+	Types   int64  `json:"types,optional"`
+	Keyword string `json:"keyword,optional"`
+}
+
+type AddProductRequest {
+	Name  string  `json:"name"`
+	Price float64 `json:"price"`
+	Stock int64   `json:"stock"`
+	Image string  `json:"image"`
+	Types int64   `json:"types"`
+}
+
+type ProductTotal {
+	Id       int64 `json:"id"`
+	Quantity int64 `json:"quantity"`
+}
+
+type ProductTotalRequest {
+	ProductTotal []ProductTotal `json:"productTotal"`
+	address      string         `json:"address"`
+}
+
+type AddCartRequest {
+	UserId   int64 `json:"userId"`
+	GoodsId  int64 `json:"goodsId"`
+	Quantity int64 `json:"quantity"`
+}
+
+type CartListRequest {
+	UserId int64 `json:"userId"`
+}
+
+type AliPayRequest {
+	OrdersNo string `json:"ordersNo"`
+	Types    int64  `json:"types"`
+}
+
+type OutPayRequest {
+	OrdersNo string `json:"ordersNo"`
+	UserId   int64  `json:"userId"`
+}
+
+type OrderListRequest {
+	Status int64 `json:"status"`
+}
+
+service api {
+	@handler Register // TODO: set handler name and delete this comment
+	post /Register (RegisterRequest) returns (Response)
+
+	@handler ProductList // TODO: set handler name and delete this comment
+	post /ProductList (ProductListRequest) returns (Response)
+
+	@handler AddProduct // TODO: set handler name and delete this comment
+	post /AddProduct (AddProductRequest) returns (Response)
+
+	@handler ProductTotal // TODO: set handler name and delete this comment
+	post /ProductTotal (ProductTotalRequest) returns (Response)
+
+	@handler AddCart // TODO: set handler name and delete this comment
+	post /AddCart (AddCartRequest) returns (Response)
+
+	@handler CartList // TODO: set handler name and delete this comment
+	post /CartList (CartListRequest) returns (Response)
+
+	@handler AliPay // TODO: set handler name and delete this comment
+	post /AliPay (AliPayRequest) returns (Response)
+
+	@handler OutPay // TODO: set handler name and delete this comment
+	post /OutPay (OutPayRequest) returns (Response)
+
+	@handler OrderList // TODO: set handler name and delete this comment
+	post /OrderList (OrderListRequest) returns (Response)
+
+	@handler NotifyPqy // TODO: set handler name and delete this comment
+	post /notify/pqy returns (Response)
+
+	@handler SendSms // TODO: set handler name and delete this comment
+	post /SendSms (SendSmsRequest) returns (Response)
+
+	@handler AddOrders // TODO: set handler name and delete this comment
+	post /AddOrders (AddOrdersRequest) returns (Response)
+}
+
+@server (
+	middleware: AuthMiddleware
+)
+service api {
+	@handler CreateUser // TODO: set handler name and delete this comment
+	post /users/create (Response)
+}
+

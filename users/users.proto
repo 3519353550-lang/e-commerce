@@ -1,0 +1,156 @@
+syntax = "proto3";
+
+package users;
+option go_package="./users";
+service Users {
+  rpc SendSms(SendSmsRequest) returns(SendSmsResponse);
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc ProductList(ProductListRequest) returns (ProductListResponse);
+  rpc AddProduct(AddProductRequest) returns (AddProductResponse);
+  rpc ProductTotal(ProductTotalRequest) returns (ProductTotalResponse);
+  rpc AddCart(AddCartRequest) returns (AddCartResponse);
+  rpc CartList(CartListRequest) returns (CartListResponse);
+  rpc AddOrders(AddOrdersRequest) returns (AddOrdersResponse);
+  rpc AliPay(AliPayRequest) returns (AliPayResponse);
+  rpc OutPay(OutPayRequest) returns (OutPayResponse);
+  rpc OrderList(OrderListRequest) returns (OrderListResponse);
+
+}
+
+message OrderListRequest {
+ int64 status = 1;
+}
+message OrderListResponse {
+  repeated OrderList list =1;
+}
+message OrderList {
+  string  OrdersNo = 1;
+  int64    UserId = 2;
+  int64 ProductId = 3;
+  float    Total = 4;
+  int64   Status = 6;
+  int64     OrdersId = 5;
+  string ProductName = 7;
+  int64     Quantity = 8;
+  float Price = 9;
+  float     Amount = 10;
+}
+
+
+message OutPayRequest {
+  string ordersNo = 1;
+  int64 userId = 2;
+}
+message OutPayResponse {
+  bool success = 1;
+}
+message AliPayRequest {
+  string ordersNo = 1;
+  int64 types = 2;
+}
+message AliPayResponse {
+  bool success = 1;
+  string payUrl = 2;
+}
+
+message AddOrders {
+  int64 userId = 1;
+  int64 productId = 2;
+  int64 quantity = 3;
+}
+message AddOrdersRequest {
+  repeated AddOrders orders = 1;
+  string address = 2;
+}
+
+message AddOrdersResponse {
+  bool success = 1;
+  string ordersNo = 2;
+  float totalAmount = 3;
+}
+
+message CartListRequest {
+  int64 userId = 1;
+}
+
+message CartListResponse {
+  float total = 1;
+  repeated CartList cartList = 2;
+}
+message CartList{
+  string name = 1;
+  float price = 2;
+  int64 quantity = 3;
+}
+message AddCartRequest {
+  int64 userId = 1;
+  int64 goodsId = 2;
+  int64 quantity = 3;
+}
+
+message AddCartResponse {
+  bool success = 1;
+}
+
+message ProductTotal {
+ int64 id = 1;
+ int64 quantity = 2;
+}
+
+message ProductTotalRequest {
+  repeated ProductTotal products = 1;
+  string address = 2;
+}
+
+message ProductTotalResponse {
+  float total = 1;
+}
+message AddProductRequest {
+  string name = 1;
+  float price = 2;
+  int64   Stock = 3;
+  string Image = 4;
+  int64  Types = 5;
+}
+
+message AddProductResponse {
+  bool success = 1;
+}
+
+message ProductListRequest {
+  string name = 1;
+  int64 types = 2;
+  string keyword = 3;
+}
+
+message ProductListResponse {
+ repeated ProductList products = 1;
+}
+message ProductList{
+ int64 id = 1;
+  string name = 2;
+  float price = 3;
+  int64 stock = 4;
+  string image = 5;
+  int64 types = 6;
+}
+
+message RegisterRequest {
+  string mobile = 1;
+  string code = 2;
+  string password = 3;
+}
+
+message RegisterResponse {
+  bool success = 1;
+}
+
+
+message SendSmsRequest {
+  string mobile = 1;
+}
+
+message SendSmsResponse {
+bool success = 1;
+}
+
